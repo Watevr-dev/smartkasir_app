@@ -1,10 +1,10 @@
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-
 import '../models/produk.dart';
 import '../helpers/database_helper.dart';
 import 'form_produk_page.dart';
+import 'kelola_pelanggan_page.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -481,6 +481,66 @@ class _DashboardPageState extends State<DashboardPage> {
               ],
             ),
           ),
+
+          // Tombol Pintas Kelola Pelanggan
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Row(
+              children: [
+                Expanded(
+                  child: ElevatedButton.icon(
+                    onPressed: () async {
+                      await Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              const KelolaPelangganPage(),
+                        ),
+                      );
+                    },
+                    icon: const Icon(Icons.people_alt_outlined),
+                    label: const Text('Kelola Pelanggan'),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      foregroundColor: const Color(0xFF1E3A8A),
+                      side: const BorderSide(
+                        color: Color(0xFFCBD5E1),
+                      ),
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: ElevatedButton.icon(
+                    onPressed: () async {
+                      final refresh = await Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              const FormProdukPage(),
+                        ),
+                      );
+
+                      if (!mounted) return;
+
+                      if (refresh == true) {
+                        _muatDataProduk();
+                      }
+                    },
+                    icon: const Icon(Icons.add_box_outlined),
+                    label: const Text('Tambah Produk'),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF1E3A8A),
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
 
           // Kotak pencarian produk.
           Padding(
