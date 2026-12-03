@@ -41,6 +41,7 @@ dependencies:
   sqflite_common_ffi: ^2.4.5
   sqflite_common_ffi_web: ^1.2.0
   geolocator: ^14.1.2
+  image_picker: ^1.1.2
   url_launcher: ^6.3.3
 
 dev_dependencies:
