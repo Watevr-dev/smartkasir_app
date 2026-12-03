@@ -181,6 +181,13 @@ class _FormPelangganPageState extends State<FormPelangganPage> {
     final now = DateFormat('yyyy-MM-dd HH:mm:ss')
         .format(DateTime.now());
 
+
+    String nomorWa = _nomorWaController.text.trim();
+
+    if (nomorWa.startsWith('08')) {
+      nomorWa = '62${nomorWa.substring(1)}';
+    }
+
     final double? lat =
         double.tryParse(_latitudeController.text.trim());
 
@@ -191,7 +198,7 @@ class _FormPelangganPageState extends State<FormPelangganPage> {
       id: isEdit ? widget.pelanggan!.id : null,
       kodePelanggan: _kodeController.text.trim(),
       namaPelanggan: _namaController.text.trim(),
-      nomorWa: _nomorWaController.text.trim(),
+      nomorWa: nomorWa,
       alamat: _alamatController.text.trim(),
       latitude: lat,
       longitude: lng,

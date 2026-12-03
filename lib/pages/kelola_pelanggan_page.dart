@@ -103,11 +103,12 @@ class _KelolaPelangganPageState extends State<KelolaPelangganPage> {
     double longitude,
     String namaPelanggan,
   ) async {
-    final url = Uri.parse(
-      'https://www.google.com/maps/dir/?api=1'
-      '&destination=$latitude,$longitude',
-    );
-
+      final url = Uri.parse(
+        'https://www.google.com/maps/dir/?api=1'
+        '&destination=$latitude,$longitude'
+        '&travelmode=two_wheeler',
+      );
+  
     try {
       final launched = await launchUrl(
         url,

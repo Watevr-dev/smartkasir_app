@@ -113,7 +113,7 @@ class _DashboardPageState extends State<DashboardPage> {
                 item.id!,
               );
 
-              if (!mounted) return;
+              if (!context.mounted) return;
 
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(

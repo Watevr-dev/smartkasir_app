@@ -1,4 +1,5 @@
 import 'kelola_pelanggan_page.dart';
+import '../helpers/database_helper.dart';
 // Mengimpor antarmuka Flutter dan SharedPreferences
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -170,13 +171,20 @@ class _ProfilTokoPageState extends State<ProfilTokoPage> {
                     fontWeight: FontWeight.bold,
                     fontSize: 14,
                   ),
-                ),
-                subtitle: const Text(
-                  'Kelola member CRM dan navigasi rute pengantaran',
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Colors.grey,
-                  ),
+                ),           
+                subtitle: FutureBuilder<int>(
+                  future: DatabaseHelper.instance.getJumlahPelanggan(),
+                  builder: (context, snapshot) {
+                    final jumlah = snapshot.data ?? 0;
+
+                    return Text(
+                      '$jumlah Member Pelanggan Terdaftar',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: Colors.grey,
+                      ),
+                    );
+                  },
                 ),
                 trailing: const Icon(
                   Icons.chevron_right,

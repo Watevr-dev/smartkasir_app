@@ -1,7 +1,5 @@
-
 import 'package:flutter/material.dart';
 import 'pages/splash_screen_page.dart';
-import 'pages/dashboard_page.dart';
 
 void main() {
   runApp(const SmartKasirApp());

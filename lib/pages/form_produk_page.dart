@@ -291,7 +291,7 @@ class _FormProdukPageState extends State<FormProdukPage> {
 
               // DROPDOWN KATEGORI
               DropdownButtonFormField<String>(
-                value: _kategoriTerpilih,
+                initialValue: _kategoriTerpilih,
 
                 decoration: InputDecoration(
                   labelText: 'Kelompok Kategori',
